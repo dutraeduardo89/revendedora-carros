@@ -152,7 +152,7 @@
           </div>
           <div class="col-md-4 mb-3">
             <label class="form-label" for="conservacao">Conservação</label>
-            <select id="conservacao" class="form-select" name="conservacao" [(ngModel)]="carro.conservacao" (ngModelChange)="atualizarSugestao(!classificacaoManual)" [class.is-invalid]="erro('conservacao')">
+            <select id="conservacao" class="form-select" name="conservacao" [(ngModel)]="carro.conservacao" (ngModelChange)="aoMudarConservacao()" [class.is-invalid]="erro('conservacao')">
               <option value="">Selecione</option>
               <option *ngFor="let item of conservacoes" [value]="item">{{ rotulosConservacao[item] }}</option>
             </select>
