@@ -11,10 +11,10 @@ $login = trim((string) ($data->login ?? ''));
 $senha = (string) ($data->senha ?? '');
 
 if ($login === '' || $senha === '') {
-    json_out(['message' => 'Preencha usuário e senha.', 'fields' => [
+    json_out(['message' => 'Preencha usuário e senha.', 'fields' => array_filter([
         'login' => $login === '' ? 'Informe o usuário.' : null,
         'senha' => $senha === '' ? 'Informe a senha.' : null,
-    ]], 400);
+    ])], 400);
 }
 
 try {

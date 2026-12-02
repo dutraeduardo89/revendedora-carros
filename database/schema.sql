@@ -54,7 +54,7 @@ CREATE TABLE tb_carro (
     id_carro INT AUTO_INCREMENT PRIMARY KEY,
     placa VARCHAR(10) NOT NULL,
     chassi VARCHAR(30) NOT NULL,
-    cor VARCHAR(30) NOT NULL,
+    cor VARCHAR(40) NOT NULL,
     id_cor INT NULL,
     ano INT NOT NULL,
     ano_modelo INT NOT NULL,

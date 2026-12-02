@@ -165,6 +165,32 @@ $editado = chamar('PUT', $base . '/carros.php', $token, array_merge($baseCarro, 
 ]));
 espera($editado['status'] === 200 && ($editado['json']['carro']['condicao'] ?? '') === 'seminovo', 'atualiza seminovo', $editado);
 
+$corLonga = 'Azul Metálico Perolizado Especial'; // 33 caracteres (> 30)
+$criaCorLonga = chamar('POST', $base . '/auxiliares.php?acao=cor', $token, ['nome' => $corLonga]);
+espera($criaCorLonga['status'] === 200, 'cria cor com mais de 30 caracteres', $criaCorLonga);
+$coresLista = chamar('GET', $base . '/auxiliares.php?acao=cores', $token);
+$idCorLonga = 0;
+foreach ($coresLista['json'] as $c) {
+    if (($c['nome'] ?? '') === $corLonga) {
+        $idCorLonga = (int) $c['id_cor'];
+        break;
+    }
+}
+espera($idCorLonga > 0, 'encontra cor longa', $coresLista);
+$usaCorLonga = chamar('PUT', $base . '/carros.php', $token, array_merge($baseCarro, [
+    'id_carro' => $idCarro,
+    'id_cor' => $idCorLonga,
+    'quilometragem' => 12000,
+    'condicao' => 'seminovo',
+    'versao' => 'Altis',
+]));
+espera($usaCorLonga['status'] === 200 && ($usaCorLonga['json']['carro']['cor'] ?? '') === $corLonga, 'salva veículo com cor > 30 chars', $usaCorLonga);
+$corLongaRenomeada = 'Verde Esmeralda Metálico Perolizado'; // 35 caracteres
+$renomeiaCor = chamar('PUT', $base . '/auxiliares.php?acao=cor&id=' . $idCorLonga, $token, ['nome' => $corLongaRenomeada]);
+espera($renomeiaCor['status'] === 200, 'renomeia cor longa sem truncar', $renomeiaCor);
+$aposRenomear = chamar('GET', $base . '/carros.php?id=' . $idCarro, $token);
+espera(($aposRenomear['json']['cor'] ?? '') === $corLongaRenomeada, 'cor renomeada propagada ao veículo', $aposRenomear);
+
 $reservado = chamar('PUT', $base . '/carros.php?acao=situacao', $token, ['id_carro' => $idCarro, 'situacao' => 'R']);
 espera($reservado['status'] === 200 && ($reservado['json']['situacao'] ?? '') === 'R', 'reserva veículo', $reservado);
 $situacaoRuim = chamar('PUT', $base . '/carros.php?acao=situacao', $token, ['id_carro' => $idCarro, 'situacao' => 'X']);
