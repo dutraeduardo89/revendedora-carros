@@ -256,6 +256,10 @@ export class CarFormComponent implements OnInit {
     }
   }
 
+  aoMudarConservacao() {
+    this.atualizarSugestao(!this.classificacaoManual);
+  }
+
   atualizarSugestao(preencher: boolean) {
     if (!this.regras || this.carro.ano_fabricacao == null || this.carro.quilometragem == null || !this.carro.conservacao) {
       this.sugestao = '';
@@ -319,7 +323,7 @@ export class CarFormComponent implements OnInit {
         this.msg = res.message;
         this.tipoMsg = 'alert-success';
         this.cdr.detectChanges();
-        setTimeout(() => this.router.navigate(['/dashboard']), 900);
+        setTimeout(() => this.router.navigate(['/veiculos']), 900);
       },
       error: (err) => {
         this.salvando = false;
@@ -332,6 +336,6 @@ export class CarFormComponent implements OnInit {
   }
 
   cancelar() {
-    this.router.navigate(['/dashboard']);
+    this.router.navigate(['/veiculos']);
   }
 }

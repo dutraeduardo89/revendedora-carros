@@ -141,6 +141,15 @@ if (!str_contains($tipoSituacao, "'R'")) {
     echo "situação reservada adicionada\n";
 }
 
+$tamCor = (int) $pdo->query(
+    "SELECT CHARACTER_MAXIMUM_LENGTH FROM information_schema.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'tb_carro' AND COLUMN_NAME = 'cor'"
+)->fetchColumn();
+if ($tamCor > 0 && $tamCor < 40) {
+    $pdo->exec('ALTER TABLE tb_carro MODIFY cor VARCHAR(40) NOT NULL');
+    echo "coluna cor ampliada para 40 caracteres\n";
+}
+
 $paleta = ['Branco', 'Preto', 'Prata', 'Cinza', 'Vermelho', 'Azul', 'Verde', 'Marrom', 'Bege', 'Grafite'];
 $usuarios = $pdo->query('SELECT login FROM tb_usuario')->fetchAll(PDO::FETCH_COLUMN);
 $insertCor = $pdo->prepare('INSERT IGNORE INTO tb_cor (nome, login_usuario) VALUES (:nome, :login)');
