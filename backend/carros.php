@@ -159,7 +159,7 @@ try {
             'historico' => texto($data, 'historico') !== '' ? texto($data, 'historico') : null,
             'valor' => number_format((float) $data->valor, 2, '.', ''),
             'km' => (int) $data->quilometragem,
-            'situacao' => texto($data, 'situacao'),
+            'situacao' => $method === 'POST' ? 'D' : texto($data, 'situacao'),
             'modelo' => (int) $data->id_modelo,
             'login' => $login,
         ];

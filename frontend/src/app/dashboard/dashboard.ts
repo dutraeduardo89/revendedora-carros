@@ -143,7 +143,19 @@ export class DashboardComponent implements OnInit {
   }
 
   verDetalhes(carro: any) { this.carroSelecionado = carro; }
-  editar(carro: any) { this.router.navigate(['/cadastrar'], { queryParams: { id: carro.id_carro } }); }
+
+  vendido(carro: any) { return (carro?.situacao || '') === 'V'; }
+
+  editar(carro: any) {
+    if (this.vendido(carro)) {
+      this.msg = 'Veículo vendido não pode ser editado. Altere a situação de venda para liberar a edição.';
+      this.tipoMsg = 'alert-warning';
+      this.carroSelecionado = null;
+      this.cdr.detectChanges();
+      return;
+    }
+    this.router.navigate(['/cadastrar'], { queryParams: { id: carro.id_carro } });
+  }
 
   pedirExclusao(carro: any) {
     this.confirmacao = { id: carro.id_carro, placa: carro.placa };

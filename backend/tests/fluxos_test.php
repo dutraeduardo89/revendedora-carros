@@ -110,8 +110,9 @@ espera($invalido['status'] === 400, 'rejeita ano e km inválidos', $invalido);
 espera(isset($invalido['json']['fields']['ano_modelo']), 'campo ano-modelo', $invalido);
 espera(isset($invalido['json']['fields']['quilometragem']), 'campo quilometragem', $invalido);
 
-$criado = chamar('POST', $base . '/carros.php', $token, $baseCarro);
+$criado = chamar('POST', $base . '/carros.php', $token, array_merge($baseCarro, ['situacao' => 'V']));
 espera($criado['status'] === 200, 'cadastra 2026/2027 zero km', $criado);
+espera(($criado['json']['carro']['situacao'] ?? '') === 'D', 'cadastro ignora situação enviada e nasce disponível', $criado);
 $idCarro = $criado['json']['carro']['id_carro'] ?? 0;
 
 $copia = chamar('POST', $base . '/carros.php', $token, array_merge($baseCarro, ['chassi' => 'OUTROCHASSI99']));
@@ -197,6 +198,24 @@ $situacaoRuim = chamar('PUT', $base . '/carros.php?acao=situacao', $token, ['id_
 espera($situacaoRuim['status'] === 400, 'situação inválida', $situacaoRuim);
 $situacaoAlheia = chamar('PUT', $base . '/carros.php?acao=situacao', $token, ['id_carro' => 4, 'situacao' => 'V']);
 espera($situacaoAlheia['status'] === 404, 'não altera situação de outra conta', $situacaoAlheia);
+
+$edicaoVendida = array_merge($baseCarro, [
+    'id_carro' => $idCarro,
+    'id_cor' => $idCorLonga,
+    'quilometragem' => 12000,
+    'condicao' => 'seminovo',
+    'versao' => 'Bloqueada',
+]);
+$vendido = chamar('PUT', $base . '/carros.php?acao=situacao', $token, ['id_carro' => $idCarro, 'situacao' => 'V']);
+espera($vendido['status'] === 200 && ($vendido['json']['situacao'] ?? '') === 'V', 'marca veículo como vendido', $vendido);
+$editaVendido = chamar('PUT', $base . '/carros.php', $token, $edicaoVendida);
+espera($editaVendido['status'] === 400, 'veículo vendido não aceita edição', $editaVendido);
+$aposBloqueio = chamar('GET', $base . '/carros.php?id=' . $idCarro, $token);
+espera(($aposBloqueio['json']['versao'] ?? '') !== 'Bloqueada', 'edição bloqueada não altera o veículo vendido', $aposBloqueio);
+$liberado = chamar('PUT', $base . '/carros.php?acao=situacao', $token, ['id_carro' => $idCarro, 'situacao' => 'D']);
+espera($liberado['status'] === 200, 'situação volta para disponível', $liberado);
+$editaLiberado = chamar('PUT', $base . '/carros.php', $token, $edicaoVendida);
+espera($editaLiberado['status'] === 200, 'veículo liberado volta a aceitar edição', $editaLiberado);
 
 $regraRuim = chamar('PUT', $base . '/configuracoes.php', $token, ['novo_km_max' => 40000, 'seminovo_km_max' => 1000, 'velho_idade_min' => 15]);
 espera($regraRuim['status'] === 400, 'faixa de seminovo inválida', $regraRuim);

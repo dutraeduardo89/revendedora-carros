@@ -39,7 +39,7 @@ A cor do veículo passa a apontar para um cadastro por usuário. O nome também 
 
 A placa aceita só 7 letras ou números (ABC1234 ou ABC1D23). O chassi aceita de 5 a 30, sem símbolos. A quilometragem vai de 0 a 2.000.000 e o valor vai até 99.999.999,99. Na tela, milhar e centavos aparecem no padrão brasileiro enquanto a pessoa digita.
 
-A situação de venda é Disponível, Reservado ou Vendido. Na tabela, a placa fica verde, amarela ou vermelha nessa ordem. A linha do inventário mostra só placa, veículo (modelo, marca e cor), ano, quilometragem, valor e situação. Classificação, versão e o restante ficam no detalhe, para a tabela não espremer o texto.
+A situação de venda é Disponível, Reservado ou Vendido. Na tabela, a placa fica verde, amarela ou vermelha nessa ordem. O veículo nasce sempre Disponível: o campo de situação não aparece no cadastro, só na edição e no seletor da lista de veículos, porque situação é algo que acontece depois de o veículo entrar no estoque. Veículo com situação Vendido não aceita mais edição: o botão Editar sai da lista e do detalhe, o formulário avisa e o backend recusa o PUT. Para corrigir um registro vendido por engano, a situação volta para Disponível ou Reservado pelo seletor da lista, que continua liberado — caso contrário uma venda marcada errado travaria o registro para sempre. A linha do inventário mostra só placa, veículo (modelo, marca e cor), ano, quilometragem, valor e situação. Classificação, versão e o restante ficam no detalhe, para a tabela não espremer o texto.
 
 Os filtros de marca e cor listam o catálogo inteiro da conta, não só o que já está num veículo. A opção vazia desses filtros se chama Nenhum: ela não restringe a lista.
 

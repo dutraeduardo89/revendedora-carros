@@ -33,7 +33,7 @@ Todos os scripts em `backend/` usam `config.php` (conexão PDO, CORS, erro de ba
 | `backend/logout.php` | `POST` apaga a sessão desse token. |
 | `backend/usuarios.php` | `POST` cria a conta, a paleta de cores e as regras padrão. Senha com no mínimo 6 caracteres. |
 | `backend/senha.php` | `POST` troca a senha. Senha atual errada responde 400. As sessões da conta são encerradas. |
-| `backend/carros.php` | Lista, cria, atualiza e exclui veículos da conta. `PUT ?acao=situacao` muda só disponível, reservado ou vendido. |
+| `backend/carros.php` | Lista, cria, atualiza e exclui veículos da conta. O `POST` sempre grava `situacao = 'D'`. O `PUT` recusa veículo com `situacao = 'V'`. `PUT ?acao=situacao` muda só disponível, reservado ou vendido e segue liberado para destravar um vendido. |
 | `backend/auxiliares.php` | CRUD de marca, modelo, acessório e cor. `acao` na URL: `marcas`, `modelos`, `acessorios`, `cores` e o singular no POST/PUT/DELETE. |
 | `backend/stats.php` | `GET` com total, disponíveis, reservados, vendidos e a contagem por classificação. |
 | `backend/configuracoes.php` | `GET` e `PUT` das faixas de classificação da conta. |

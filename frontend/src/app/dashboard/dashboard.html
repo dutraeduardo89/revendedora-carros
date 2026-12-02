@@ -149,7 +149,8 @@
           </td>
           <td class="text-end text-nowrap">
             <button type="button" class="btn btn-sm btn-link" (click)="verDetalhes(carro)">Detalhes</button>
-            <button type="button" class="btn btn-sm btn-link" (click)="editar(carro)">Editar</button>
+            <button type="button" class="btn btn-sm btn-link" *ngIf="!vendido(carro)" (click)="editar(carro)">Editar</button>
+            <span class="btn btn-sm btn-link text-muted disabled" *ngIf="vendido(carro)" title="Veículo vendido não pode ser editado.">Editar</span>
             <button type="button" class="btn btn-sm btn-link text-danger" (click)="pedirExclusao(carro)">Excluir</button>
           </td>
         </tr>
@@ -204,7 +205,8 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-light" (click)="carroSelecionado = null">Fechar</button>
-        <button type="button" class="btn btn-primary" (click)="editar(carroSelecionado)">Editar</button>
+        <button type="button" class="btn btn-primary" *ngIf="!vendido(carroSelecionado)" (click)="editar(carroSelecionado)">Editar</button>
+        <span class="text-muted small" *ngIf="vendido(carroSelecionado)">Veículo vendido não pode ser editado.</span>
       </div>
     </div>
   </div>

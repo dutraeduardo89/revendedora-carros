@@ -47,6 +47,7 @@ export class CarFormComponent implements OnInit {
   salvando = false;
   sugestao = '';
   motivo = '';
+  bloqueado = false;
   placaOriginal = '';
   chassiOriginal = '';
   anoOriginal: number | null = null;
@@ -126,6 +127,12 @@ export class CarFormComponent implements OnInit {
   carregarVeiculo(id: number) {
     this.api.getCarro(id).subscribe({
       next: (carro) => {
+        if ((carro?.situacao || '') === 'V') {
+          this.bloqueado = true;
+          this.carregando = false;
+          this.cdr.detectChanges();
+          return;
+        }
         this.aplicarCarro(carro);
         this.carregando = false;
         this.cdr.detectChanges();
@@ -291,7 +298,7 @@ export class CarFormComponent implements OnInit {
   }
 
   salvar() {
-    if (this.salvando || !this.regras) return;
+    if (this.salvando || this.bloqueado || !this.regras) return;
     this.erros = validarVeiculo(
       this.carro,
       this.regras,

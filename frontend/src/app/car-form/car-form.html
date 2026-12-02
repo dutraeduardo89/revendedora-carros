@@ -19,7 +19,15 @@
       <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Carregando</span></div>
     </div>
 
-    <form *ngIf="!carregando" (ngSubmit)="salvar()" novalidate>
+    <div *ngIf="!carregando && bloqueado" class="card p-4 text-center">
+      <h3 class="h5 fw-bold">Veículo vendido</h3>
+      <p class="text-muted mb-3">Este veículo já foi vendido e não pode mais ser editado. Para liberar a edição, altere a situação de venda para disponível ou reservado na lista de veículos.</p>
+      <div>
+        <button type="button" class="btn btn-primary" (click)="cancelar()">Ir para a lista de veículos</button>
+      </div>
+    </div>
+
+    <form *ngIf="!carregando && !bloqueado" (ngSubmit)="salvar()" novalidate>
       <section class="card p-4 mb-3">
         <h3 class="h5 fw-bold">Identificação</h3>
         <div class="row">
@@ -141,13 +149,14 @@
             <div class="form-text">Ex.: 1000 vira 1.000 e, ao sair do campo, 1.000,00.</div>
             <div class="invalid-feedback">{{ erro('valor') }}</div>
           </div>
-          <div class="col-md-4 mb-3">
+          <div class="col-md-4 mb-3" *ngIf="idCarro">
             <label class="form-label" for="situacao">Situação de venda</label>
             <select id="situacao" class="form-select" name="situacao" [(ngModel)]="carro.situacao" [class.is-invalid]="erro('situacao')">
               <option value="D">Disponível</option>
               <option value="R">Reservado</option>
               <option value="V">Vendido</option>
             </select>
+            <div class="form-text">Ao marcar como vendido, o veículo deixa de aceitar edições.</div>
             <div class="invalid-feedback">{{ erro('situacao') }}</div>
           </div>
           <div class="col-md-4 mb-3">
